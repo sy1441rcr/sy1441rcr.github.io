@@ -129,8 +129,8 @@ img { max-width: 100%; display: block; }
 }
 .stat { text-align: center; padding: 0 20px; border-right: 1px solid rgba(255,255,255,.12); }
 .stat:last-child { border-right: none; }
-.stat-num { font-family: var(--font-head); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: var(--amber); }
-.stat-suffix { font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; color: var(--amber); margin-left: 2px; }
+.stat-num { font-family: var(--font-head); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: #fff; }
+.stat-suffix { font-family: var(--font-head); font-size: 1.4rem; font-weight: 600; color: #fff; margin-left: 2px; }
 .stat p { margin-top: .4em; color: rgba(255,255,255,.8); font-size: .92rem; }
 
 /* ---------------- Section shells ---------------- */
@@ -199,16 +199,36 @@ section { padding: 100px 28px; }
 
 /* ---------------- Crisis ---------------- */
 .crisis { background: var(--green-900); color: #fff; }
-.crisis-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-.crisis-photos { display: grid; gap: 18px; }
-.crisis-photos figure { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
-.crisis-photos img { height: 220px; width: 100%; object-fit: cover; }
-.crisis-photos figcaption { background: rgba(0,0,0,.35); padding: .6em 1em; font-size: .82rem; color: rgba(255,255,255,.85); }
-.crisis-list { list-style: none; margin: 0 0 2em; padding: 0; display: grid; gap: 20px; }
+.light-sub { color: rgba(255,255,255,.75) !important; }
+
+.crisis-progress {
+  max-width: 1200px; margin: 0 auto 64px; display: flex; align-items: stretch;
+  gap: 22px; justify-content: center;
+}
+.prog-step { flex: 1; max-width: 340px; display: flex; flex-direction: column; }
+.prog-step figure {
+  margin: 0 0 14px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255,255,255,.12); background: #fff;
+}
+.prog-step img { height: 230px; width: 100%; object-fit: cover; transition: transform .4s ease; }
+.prog-step:hover img { transform: scale(1.06); }
+.prog-tag {
+  align-self: flex-start; font-family: var(--font-head); font-weight: 600; font-size: .8rem;
+  padding: .4em 1em; border-radius: 999px; margin-bottom: .6em;
+}
+.prog-tag-win  { background: var(--green-100); color: var(--green-800); }
+.prog-tag-warn { background: var(--amber-light); color: var(--amber); }
+.prog-tag-bad  { background: var(--red-bg); color: var(--red); }
+.prog-step p { color: rgba(255,255,255,.75); font-size: .9rem; margin: 0; }
+.prog-arrow { display: flex; align-items: center; justify-content: center; color: var(--green-line); font-size: 1.4rem; flex: 0 0 auto; }
+
+.crisis-text { max-width: 760px; margin: 0 auto; text-align: center; }
+.crisis-list { list-style: none; margin: 0 auto 2em; padding: 0; display: grid; gap: 20px; max-width: 680px; text-align: left; }
 .crisis-list li { display: flex; gap: 14px; align-items: flex-start; }
 .crisis-list i { color: var(--amber); font-size: 1.2rem; margin-top: 3px; }
 .crisis-list div { color: rgba(255,255,255,.88); font-size: .98rem; }
 .crisis-list strong { color: #fff; }
+.crisis-text .btn { margin: 0 auto; }
 
 /* ---------------- Documents ---------------- */
 .doc-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
@@ -278,11 +298,14 @@ section { padding: 100px 28px; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 880px) {
-  .story-grid, .crisis-grid { grid-template-columns: 1fr; }
+  .story-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
   .stat { border-right: none; }
   .involved-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
+  .crisis-progress { flex-direction: column; align-items: center; }
+  .prog-step { max-width: 420px; width: 100%; }
+  .prog-arrow { transform: rotate(90deg); margin: -4px 0; }
 }
 @media (max-width: 760px) {
   .nav-links {
