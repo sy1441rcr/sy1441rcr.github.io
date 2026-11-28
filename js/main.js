@@ -18,15 +18,24 @@ function initNav() {
   const header = document.getElementById("siteHeader");
   const toggle = document.getElementById("navToggle");
   const links = document.getElementById("navLinks");
+  const backdrop = document.getElementById("navBackdrop");
+  const icon = toggle.querySelector("i");
 
   window.addEventListener("scroll", () => {
     header.classList.toggle("scrolled", window.scrollY > 40);
   });
 
-  toggle.addEventListener("click", () => links.classList.toggle("open"));
-  links.querySelectorAll("a").forEach(a =>
-    a.addEventListener("click", () => links.classList.remove("open"))
-  );
+  function setMenu(open) {
+    links.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    icon.classList.toggle("fa-bars", !open);
+    icon.classList.toggle("fa-xmark", open);
+  }
+
+  toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  backdrop.addEventListener("click", () => setMenu(false));
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 }
 
 /* ---------------- Animated stat counters ---------------- */
