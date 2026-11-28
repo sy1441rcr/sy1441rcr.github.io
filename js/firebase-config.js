@@ -14,12 +14,12 @@
    ========================================================================== */
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyB6TlKWUHuUcndSKiwvqfPml0BageKLbKk",
+  authDomain: "sbh-colony-park.firebaseapp.com",
+  projectId: "sbh-colony-park",
+  storageBucket: "sbh-colony-park.firebasestorage.app",
+  messagingSenderId: "331114696457",
+  appId: "1:331114696457:web:745f0ee5cb62d899398dd8",
 };
 
 // Do not edit below this line.
