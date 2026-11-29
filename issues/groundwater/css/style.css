@@ -266,6 +266,22 @@ section { padding: 100px 28px; }
 .doc-card h3 { font-size: 1.02rem; color: var(--green-900); margin-bottom: .4em; }
 .doc-card p { font-size: .88rem; color: var(--grey); margin-bottom: 1em; }
 .doc-link { font-size: .85rem; font-weight: 700; color: var(--amber); display: inline-flex; align-items: center; gap: .4em; }
+.doc-status {
+  display: inline-flex; align-items: center; gap: .4em; font-size: .74rem; font-weight: 700;
+  padding: .3em .8em; border-radius: 999px; margin-bottom: .8em;
+}
+.doc-status-submitted { background: var(--green-100); color: var(--green-800); }
+.doc-status-pending   { background: var(--amber-light); color: var(--amber); }
+.doc-status-reference { background: var(--grey-light); color: var(--grey); }
+
+/* ---------------- Video evidence ---------------- */
+.video-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.video-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.video-card video { display: block; width: 100%; max-height: 520px; background: #000; object-fit: contain; }
+.video-caption { padding: 18px 22px; }
+.video-date { font-size: .78rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .03em; }
+.video-caption h3 { font-size: 1.02rem; color: var(--green-900); margin: .3em 0 .3em; }
+.video-caption p { font-size: .88rem; color: var(--grey); margin: 0; }
 
 /* ---------------- Get Involved ---------------- */
 .involved { background: var(--grey-light); }
@@ -285,12 +301,18 @@ section { padding: 100px 28px; }
 .user-area { display: flex; align-items: center; gap: 12px; }
 .user-area img { width: 38px; height: 38px; border-radius: 50%; }
 .user-area span { font-weight: 600; }
-.comment-form { display: flex; gap: 12px; margin-bottom: 30px; align-items: flex-end; }
-.comment-form textarea {
+.comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+.comment-address-input {
+  border: 1.5px solid var(--grey-light); border-radius: 12px; padding: 10px 14px; font-family: var(--font-body);
+  font-size: .86rem; width: 100%;
+}
+.comment-address-input:focus { outline: none; border-color: var(--green-500); }
+.comment-form-row { display: flex; gap: 12px; align-items: flex-end; }
+.comment-form-row textarea {
   flex: 1; border: 1.5px solid var(--grey-light); border-radius: 12px; padding: 12px 14px; font-family: var(--font-body);
   font-size: .95rem; resize: vertical; min-height: 54px;
 }
-.comment-form textarea:focus { outline: none; border-color: var(--green-500); }
+.comment-form-row textarea:focus { outline: none; border-color: var(--green-500); }
 .comment-list { display: grid; gap: 18px; }
 .comment-empty { text-align: center; color: var(--grey); }
 .comment { display: flex; gap: 14px; }
@@ -299,6 +321,8 @@ section { padding: 100px 28px; }
 .comment-body { background: var(--grey-light); border-radius: 14px; padding: 12px 16px; flex: 1; }
 .comment-meta { display: flex; gap: 10px; align-items: baseline; margin-bottom: .3em; }
 .comment-meta span { font-size: .78rem; color: var(--grey); }
+.comment-address { display: block; font-size: .78rem; color: var(--green-700); margin-bottom: .4em; }
+.comment-address i { margin-right: .35em; }
 .comment-body p { margin: 0 0 .4em; font-size: .94rem; }
 .comment-delete { background: none; border: none; color: var(--red); font-size: .78rem; cursor: pointer; padding: 0; }
 
@@ -337,5 +361,6 @@ section { padding: 100px 28px; }
   .tl-left .tl-dot, .tl-right .tl-dot { left: 1px; right: auto; }
   .tl-card { max-width: 100%; }
   .involved-grid { grid-template-columns: 1fr; }
-  .comment-form { flex-direction: column; align-items: stretch; }
+  .comment-form-row { flex-direction: column; align-items: stretch; }
+  .video-card video { max-height: 420px; }
 }

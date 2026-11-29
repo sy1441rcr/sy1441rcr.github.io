@@ -17,6 +17,7 @@
   const userName    = document.getElementById("userName");
   const commentForm = document.getElementById("commentForm");
   const commentInput= document.getElementById("commentInput");
+  const commentAddress = document.getElementById("commentAddress");
   const commentList = document.getElementById("commentList");
 
   if (!configured) {
@@ -62,6 +63,7 @@
   commentForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = commentInput.value.trim();
+    const address = commentAddress.value.trim().slice(0, 100);
     if (!text || !currentUser) return;
 
     db.collection(COLLECTION).add({
@@ -69,9 +71,11 @@
       name: currentUser.displayName || "Anonymous",
       photoURL: currentUser.photoURL || "",
       text: text.slice(0, 1000),
+      address: address,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     }).then(() => {
       commentInput.value = "";
+      commentAddress.value = "";
     }).catch(err => {
       console.error(err);
       alert("Could not post your comment: " + err.message);
@@ -93,11 +97,15 @@
         const photo = c.photoURL
           ? `<img src="${c.photoURL}" alt="">`
           : `<div class="avatar-fallback"><i class="fa-solid fa-user"></i></div>`;
+        const addressLine = c.address
+          ? `<span class="comment-address"><i class="fa-solid fa-location-dot"></i>${escapeHtml(c.address)}</span>`
+          : "";
         return `
           <div class="comment" data-id="${doc.id}">
             ${photo}
             <div class="comment-body">
               <div class="comment-meta"><strong>${escapeHtml(c.name)}</strong><span>${when}</span></div>
+              ${addressLine}
               <p>${escapeHtml(c.text)}</p>
               ${canDelete ? `<button class="comment-delete" data-id="${doc.id}"><i class="fa-solid fa-trash"></i> Delete</button>` : ""}
             </div>

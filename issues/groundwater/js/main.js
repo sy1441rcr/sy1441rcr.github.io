@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCounters();
   renderTimeline();
   renderDocuments();
+  renderVideos();
   document.getElementById("year").textContent = new Date().getFullYear();
 });
 
@@ -97,14 +98,45 @@ function renderTimeline() {
 function renderDocuments(filter = "all") {
   const grid = document.getElementById("docGrid");
   const list = filter === "all" ? DOCUMENTS : DOCUMENTS.filter(d => d.cat === filter);
+  const statusMeta = {
+    submitted: { label: "Submitted", cls: "doc-status-submitted", icon: "fa-check" },
+    pending:   { label: "Pending Submission", cls: "doc-status-pending", icon: "fa-clock" },
+    reference: { label: "Reference", cls: "doc-status-reference", icon: "fa-info" },
+  };
 
-  grid.innerHTML = list.map(d => `
+  grid.innerHTML = list.map(d => {
+    const s = statusMeta[d.status];
+    const badge = s ? `<span class="doc-status ${s.cls}"><i class="fa-solid ${s.icon}"></i> ${s.label}</span>` : "";
+    return `
     <a class="doc-card" href="documents/${d.file}" target="_blank" rel="noopener" data-aos="fade-up">
       <div class="doc-icon"><i class="fa-solid ${d.icon}"></i></div>
+      ${badge}
       <h3>${d.title}</h3>
       <p>${d.desc}</p>
       <span class="doc-link">View PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>`).join("");
+    </a>`;
+  }).join("");
+
+  AOS.refreshHard();
+}
+
+/* ---------------- Video evidence render ---------------- */
+function renderVideos() {
+  const grid = document.getElementById("videoGrid");
+  if (!grid || typeof VIDEOS === "undefined") return;
+
+  grid.innerHTML = VIDEOS.map(v => `
+    <div class="video-card" data-aos="fade-up">
+      <video controls playsinline preload="metadata" poster="${v.poster}">
+        <source src="${v.src}" type="video/mp4">
+        Your browser does not support embedded video. <a href="${v.src}">Download the video</a> instead.
+      </video>
+      <div class="video-caption">
+        <span class="video-date">${v.date}</span>
+        <h3>${v.title}</h3>
+        <p>${v.desc}</p>
+      </div>
+    </div>`).join("");
 
   AOS.refreshHard();
 }

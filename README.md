@@ -4,10 +4,10 @@ A public, animated, multi-page website built by residents of SBH Colony, Survey 
 1441, Raichur, Karnataka to document civic issues affecting the colony — each with
 its own set of original documents and a public comments section. Currently covers:
 
-- **Public Park** (`/park/`) — the decades-long fight to protect the park land
-  reserved in 1976.
-- **Groundwater Complaint** (`/groundwater/`) — unauthorized commercial tanker
-  extraction from public open space between the colony's two parks.
+- **Public Park** (`/issues/park/`) — the decades-long fight to protect the park
+  land reserved in 1976.
+- **Groundwater Complaint** (`/issues/groundwater/`) — unauthorized commercial
+  tanker extraction from public open space between the colony's two parks.
 - **Stray Dogs** — parked for now; a page will be added once documentation is ready.
 
 **Live site:** `https://sy1441rcr.github.io/`
@@ -23,26 +23,40 @@ sy1441rcr.github.io/
 ├── js/main.js              Hub-only nav + animation init
 ├── assets/                 Shared favicons
 │
-├── park/                   Campaign 1: Public Park
-│   ├── index.html
-│   ├── css/style.css
-│   ├── js/ (data.js, main.js, firebase-config.js, comments.js)
-│   ├── documents/          Public PDFs for this campaign
-│   └── assets/             Images + favicons for this campaign
-│
-└── groundwater/             Campaign 2: Groundwater Complaint
-    ├── index.html
-    ├── css/style.css
-    ├── js/ (data.js, main.js, firebase-config.js, comments.js)
-    ├── documents/
-    └── assets/
+└── issues/                 All civic-issue campaigns live under here. Non-issue
+    │                       content (if any is added later) stays outside this folder.
+    ├── park/               Campaign 1: Public Park
+    │   ├── index.html
+    │   ├── css/style.css
+    │   ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+    │   ├── documents/      Public PDFs for this campaign
+    │   └── assets/         Images + favicons for this campaign
+    │
+    └── groundwater/        Campaign 2: Groundwater Complaint
+        ├── index.html
+        ├── css/style.css
+        ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+        ├── documents/
+        └── assets/ (images/, videos/)
 ```
 
 > **Editing content:** You almost never need to touch the `index.html` or CSS files
 > to update facts. Add or edit timeline events and document cards in each campaign's
-> `js/data.js`. To add a new campaign, copy the `groundwater/` folder as a template,
-> replace its content/documents, give it its own `window.COMMENTS_COLLECTION` name
-> (see §3 below), and add a card for it to the root `index.html`.
+> `js/data.js`. To add a new campaign, copy the `issues/groundwater/` folder as a
+> template, replace its content/documents, give it its own
+> `window.COMMENTS_COLLECTION` name (see §3 below), and add a card for it to the
+> root `index.html`.
+>
+> **Document status badges:** each entry in a campaign's `DOCUMENTS` array (in
+> `js/data.js`) can set `status: "submitted"`, `"pending"`, or `"reference"` to show
+> a small badge on its card (e.g. a letter drafted but not yet posted). Omit the
+> field for no badge.
+>
+> **Video evidence:** a campaign can define a `VIDEOS` array in `js/data.js`
+> (date, title, desc, src, poster) and add a `<div id="videoGrid">` section to its
+> `index.html` to show a video gallery — see `issues/groundwater/` for a working
+> example. Strip audio before publishing any video unless you've deliberately
+> decided to keep it (see §4).
 
 ## 2. Publish it on GitHub Pages (free)
 
@@ -101,7 +115,9 @@ before `comments.js` loads):
            && request.resource.data.uid == request.auth.uid
            && request.resource.data.text is string
            && request.resource.data.text.size() > 0
-           && request.resource.data.text.size() <= 1000;
+           && request.resource.data.text.size() <= 1000
+           && request.resource.data.address is string
+           && request.resource.data.address.size() <= 100;
        }
 
        match /comments/{commentId} {
@@ -150,6 +166,24 @@ its author.
   internally. Review any new campaign's documents for similar personal details
   (phone numbers, home addresses, named individuals in unresolved safety
   situations) before publishing.
+- **Unproven accusations naming a specific individual are also excluded.** The
+  Groundwater campaign's Lokayukta complaint names a specific ex-councillor and
+  accuses him of misusing public office — an accusation the Lokayukta's office
+  never actually ruled on (it declined on jurisdictional grounds, since he no
+  longer holds elected office). That letter is kept off the public site for this
+  reason; the outcome is described in the timeline without naming him. Apply the
+  same bar before publishing any document that names and accuses a specific
+  person: has it actually been adjudicated, or is it still just an allegation?
+- **Video evidence has its audio stripped before publishing** (see
+  `issues/groundwater/assets/videos/`) as a precaution — visual evidence doesn't
+  need an audio track, and it removes any risk of voices/conversation being
+  inadvertently published. Keep original recordings with audio privately if
+  needed; only publish the muted version.
+- **The optional "House No. / Street" field on comments** is stored as a plain
+  `address` string alongside each comment and is fully public once posted (same
+  as the comment text itself) — commenters choose to add it voluntarily to lend
+  their comment more credibility. It is not required, and nothing in the UI
+  nudges anonymous or sensitive disclosures.
 - **Personal phone numbers:** several of the scanned letters/notices across
   campaigns contain residents' personal mobile numbers (visible in the scanned
   image itself). Consider redacting these (e.g. with any PDF editor or
@@ -162,11 +196,12 @@ its author.
 
 No build step is required — open `index.html` directly in a browser, or serve the
 whole repo locally for the most accurate preview (campaign pages use relative
-links, so serve from the repo root, not from inside `park/` or `groundwater/`):
+links, so serve from the repo root, not from inside `issues/park/` or
+`issues/groundwater/`):
 
 ```powershell
 python -m http.server 8000
-# then visit http://localhost:8000 (hub), http://localhost:8000/park/, http://localhost:8000/groundwater/
+# then visit http://localhost:8000 (hub), http://localhost:8000/issues/park/, http://localhost:8000/issues/groundwater/
 ```
 
 ## 6. Optional next steps
@@ -175,6 +210,6 @@ python -m http.server 8000
 - Add a Kannada-language toggle for local residents and officials.
 - Add an analytics snippet (e.g. GoPlausible/Umami) to see how many people visit.
 - Build the Stray Dogs campaign page once documentation is ready — copy
-  `groundwater/` as a starting template, set its own `COMMENTS_COLLECTION`
+  `issues/groundwater/` as a starting template, set its own `COMMENTS_COLLECTION`
   (`comments_straydogs`, already pre-provisioned in the Firestore rules above),
   and replace the "Coming Soon" card on the hub `index.html` with a live link.

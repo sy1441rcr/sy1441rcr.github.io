@@ -35,9 +35,10 @@
       <span>Survey 1441 <strong>Groundwater</strong></span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="../index.html"><i class="fa-solid fa-arrow-left"></i> All Issues</a>
+      <a href="../../index.html"><i class="fa-solid fa-arrow-left"></i> All Issues</a>
       <a href="#story">The Issue</a>
       <a href="#evidence">Evidence</a>
+      <a href="#videos">Videos</a>
       <a href="#timeline">Timeline</a>
       <a href="#documents">Documents</a>
       <a href="#comments">Discussion</a>
@@ -80,7 +81,7 @@
   </div>
   <div class="stat" data-aos="fade-up" data-aos-delay="100">
     <span class="stat-num" data-count="8">0</span>
-    <p>formal complaints filed with Central, State, District and Local authorities</p>
+    <p>formal complaints drafted for Central, State, District and Local authorities</p>
   </div>
   <div class="stat" data-aos="fade-up" data-aos-delay="200">
     <span class="stat-num" data-count="2">0</span>
@@ -155,6 +156,18 @@
     </ul>
     <a href="#documents" class="btn btn-primary">Read the full complaints →</a>
   </div>
+</section>
+
+<!-- ============ VIDEO EVIDENCE ============ -->
+<section class="videos-section" id="videos">
+  <div class="section-head" data-aos="fade-up">
+    <p class="kicker">See It For Yourself</p>
+    <h2>Video Evidence</h2>
+    <p class="section-sub">Recorded on-site by residents, a week apart. Audio has been removed before publishing;
+      nothing about the visual evidence has been altered.</p>
+  </div>
+
+  <div class="video-grid" id="videoGrid"><!-- populated by main.js --></div>
 </section>
 
 <!-- ============ TIMELINE ============ -->
@@ -239,8 +252,12 @@
     </div>
 
     <form id="commentForm" class="comment-form hidden">
-      <textarea id="commentInput" maxlength="1000" rows="3" placeholder="Share an update, a fact, or your support…"></textarea>
-      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Post</button>
+      <input type="text" id="commentAddress" class="comment-address-input" maxlength="100"
+             placeholder="House No. / Street (optional — adds credibility to your comment)">
+      <div class="comment-form-row">
+        <textarea id="commentInput" maxlength="1000" rows="3" placeholder="Share an update, a fact, or your support…"></textarea>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Post</button>
+      </div>
     </form>
 
     <div id="commentList" class="comment-list">
@@ -258,7 +275,7 @@
     </div>
     <div>
       <h4>Explore</h4>
-      <a href="../index.html">All Issues</a><a href="#story">The Issue</a><a href="#documents">Documents</a><a href="#comments">Discussion</a>
+      <a href="../../index.html">All Issues</a><a href="#story">The Issue</a><a href="#documents">Documents</a><a href="#comments">Discussion</a>
     </div>
     <div>
       <h4>About this page</h4>
