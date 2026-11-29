@@ -1,27 +1,28 @@
 /* ==========================================================================
-   SBH Colony Public Park — stylesheet
+   Survey 1441 Raichur — hub stylesheet (charcoal + amber palette)
    ========================================================================== */
 
 :root {
-  --green-900: #0d3b13;
-  --green-800: #1b5e20;
-  --green-700: #2e7d32;
-  --green-500: #4caf50;
-  --green-100: #e8f5e9;
-  --green-line: #a5d6a7;
+  --green-900: #1a1a1a;
+  --green-800: #2d2d2d;
+  --green-700: #b45309;
+  --green-500: #f0a030;
+  --green-100: #fdf3e7;
+  --green-line: #eccb94;
   --amber: #e65100;
   --amber-light: #fff3e0;
   --red: #b71c1c;
   --red-bg: #fdecea;
   --blue: #0d47a1;
-  --ink: #15201a;
-  --grey: #5c6b63;
-  --grey-light: #eef4ef;
+  --ink: #1a1a1a;
+  --ink-rgb: 20, 18, 16;
+  --grey: #6b645c;
+  --grey-light: #f5f2ee;
   --white: #ffffff;
   --radius: 16px;
-  --shadow-sm: 0 2px 10px rgba(13, 59, 19, 0.08);
-  --shadow-md: 0 12px 30px rgba(13, 59, 19, 0.12);
-  --shadow-lg: 0 24px 60px rgba(13, 59, 19, 0.18);
+  --shadow-sm: 0 2px 10px rgba(26, 20, 12, 0.1);
+  --shadow-md: 0 12px 30px rgba(26, 20, 12, 0.14);
+  --shadow-lg: 0 24px 60px rgba(26, 20, 12, 0.2);
   --font-head: "Poppins", sans-serif;
   --font-body: "Inter", sans-serif;
 }
@@ -88,10 +89,27 @@ img { max-width: 100%; display: block; }
 .nav-toggle { display: none; background: none; border: none; font-size: 1.4rem; color: #fff; cursor: pointer; }
 .site-header.scrolled .nav-toggle { color: var(--ink); }
 .nav-backdrop {
-  display: none; position: fixed; inset: 0; background: rgba(10,30,15,.55);
+  display: none; position: fixed; inset: 0; background: rgba(var(--ink-rgb), .55);
   z-index: 1000; opacity: 0; transition: opacity .3s ease;
 }
 .nav-backdrop.open { display: block; opacity: 1; }
+
+/* ---------------- Language toggle (Google Translate) ---------------- */
+#google_translate_element { display: none !important; }
+iframe.goog-te-banner-frame, iframe.skiptranslate { display: none !important; }
+body { top: 0px !important; position: static !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+.lang-toggle {
+  display: flex; align-items: center; gap: 2px; background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px; margin-left: 8px;
+}
+.site-header.scrolled .lang-toggle { background: var(--grey-light); border-color: var(--grey-light); }
+.lang-btn {
+  background: none; border: none; font-family: var(--font-body); font-size: .74rem; font-weight: 700;
+  padding: .4em .85em; border-radius: 999px; cursor: pointer; transition: all .2s ease; color: #fff;
+}
+.site-header.scrolled .lang-btn { color: var(--ink); }
+.lang-btn.active { background: var(--green-700); color: #fff; }
 
 /* ---------------- Hero ---------------- */
 .hero {
@@ -102,13 +120,13 @@ img { max-width: 100%; display: block; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }
 .hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,30,15,.78) 0%, rgba(10,30,15,.62) 45%, rgba(10,30,15,.9) 100%);
+  background: linear-gradient(180deg, rgba(var(--ink-rgb),.78) 0%, rgba(var(--ink-rgb),.62) 45%, rgba(var(--ink-rgb),.9) 100%);
 }
 .hero-blobs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; animation: float 14s ease-in-out infinite; }
 .blob.b1 { width: 420px; height: 420px; background: var(--green-500); top: -10%; left: -8%; }
 .blob.b2 { width: 320px; height: 320px; background: var(--amber); bottom: -10%; right: -5%; animation-delay: 3s; }
-.blob.b3 { width: 260px; height: 260px; background: #2e7d32; top: 40%; right: 20%; animation-delay: 6s; }
+.blob.b3 { width: 260px; height: 260px; background: var(--green-700); top: 40%; right: 20%; animation-delay: 6s; }
 @keyframes float {
   0%, 100% { transform: translate(0,0) scale(1); }
   50% { transform: translate(30px,-40px) scale(1.1); }
@@ -131,7 +149,7 @@ img { max-width: 100%; display: block; }
 
 /* Hub hero (no photo background — gradient instead) */
 .hub-hero {
-  background: radial-gradient(ellipse at top left, #1b5e20 0%, #0d3b13 55%, #0a2610 100%);
+  background: radial-gradient(ellipse at top left, #3d2f1f 0%, #211c17 55%, #141210 100%);
 }
 
 /* ---------------- Campaigns (hub page) ---------------- */
@@ -317,6 +335,22 @@ section { padding: 100px 28px; }
 .doc-card h3 { font-size: 1.02rem; color: var(--green-900); margin-bottom: .4em; }
 .doc-card p { font-size: .88rem; color: var(--grey); margin-bottom: 1em; }
 .doc-link { font-size: .85rem; font-weight: 700; color: var(--amber); display: inline-flex; align-items: center; gap: .4em; }
+.doc-status {
+  display: inline-flex; align-items: center; gap: .4em; font-size: .74rem; font-weight: 700;
+  padding: .3em .8em; border-radius: 999px; margin-bottom: .8em;
+}
+.doc-status-submitted { background: var(--green-100); color: var(--green-800); }
+.doc-status-pending   { background: var(--amber-light); color: var(--amber); }
+.doc-status-reference { background: var(--grey-light); color: var(--grey); }
+
+/* ---------------- Video evidence ---------------- */
+.video-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.video-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.video-card video { display: block; width: 100%; max-height: 520px; background: #000; object-fit: contain; }
+.video-caption { padding: 18px 22px; }
+.video-date { font-size: .78rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .03em; }
+.video-caption h3 { font-size: 1.02rem; color: var(--green-900); margin: .3em 0 .3em; }
+.video-caption p { font-size: .88rem; color: var(--grey); margin: 0; }
 
 /* ---------------- Get Involved ---------------- */
 .involved { background: var(--grey-light); }
@@ -336,12 +370,18 @@ section { padding: 100px 28px; }
 .user-area { display: flex; align-items: center; gap: 12px; }
 .user-area img { width: 38px; height: 38px; border-radius: 50%; }
 .user-area span { font-weight: 600; }
-.comment-form { display: flex; gap: 12px; margin-bottom: 30px; align-items: flex-end; }
-.comment-form textarea {
+.comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+.comment-address-input {
+  border: 1.5px solid var(--grey-light); border-radius: 12px; padding: 10px 14px; font-family: var(--font-body);
+  font-size: .86rem; width: 100%;
+}
+.comment-address-input:focus { outline: none; border-color: var(--green-500); }
+.comment-form-row { display: flex; gap: 12px; align-items: flex-end; }
+.comment-form-row textarea {
   flex: 1; border: 1.5px solid var(--grey-light); border-radius: 12px; padding: 12px 14px; font-family: var(--font-body);
   font-size: .95rem; resize: vertical; min-height: 54px;
 }
-.comment-form textarea:focus { outline: none; border-color: var(--green-500); }
+.comment-form-row textarea:focus { outline: none; border-color: var(--green-500); }
 .comment-list { display: grid; gap: 18px; }
 .comment-empty { text-align: center; color: var(--grey); }
 .comment { display: flex; gap: 14px; }
@@ -350,6 +390,8 @@ section { padding: 100px 28px; }
 .comment-body { background: var(--grey-light); border-radius: 14px; padding: 12px 16px; flex: 1; }
 .comment-meta { display: flex; gap: 10px; align-items: baseline; margin-bottom: .3em; }
 .comment-meta span { font-size: .78rem; color: var(--grey); }
+.comment-address { display: block; font-size: .78rem; color: var(--green-700); margin-bottom: .4em; }
+.comment-address i { margin-right: .35em; }
 .comment-body p { margin: 0 0 .4em; font-size: .94rem; }
 .comment-delete { background: none; border: none; color: var(--red); font-size: .78rem; cursor: pointer; padding: 0; }
 
@@ -389,5 +431,6 @@ section { padding: 100px 28px; }
   .tl-left .tl-dot, .tl-right .tl-dot { left: 1px; right: auto; }
   .tl-card { max-width: 100%; }
   .involved-grid { grid-template-columns: 1fr; }
-  .comment-form { flex-direction: column; align-items: stretch; }
+  .comment-form-row { flex-direction: column; align-items: stretch; }
+  .video-card video { max-height: 420px; }
 }

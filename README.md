@@ -19,23 +19,24 @@ its own set of original documents and a public comments section. Currently cover
 ```
 sy1441rcr.github.io/
 ├── index.html              Hub/home page — links out to each campaign
-├── css/style.css           Shared styling + animations (also copied into each campaign folder)
+├── css/style.css           Hub styling (charcoal + amber palette; see §7)
 ├── js/main.js              Hub-only nav + animation init
+├── js/translate.js         Kannada translation toggle (see §6)
 ├── assets/                 Shared favicons
 │
 └── issues/                 All civic-issue campaigns live under here. Non-issue
     │                       content (if any is added later) stays outside this folder.
-    ├── park/               Campaign 1: Public Park
+    ├── park/               Campaign 1: Public Park (green palette)
     │   ├── index.html
     │   ├── css/style.css
-    │   ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+    │   ├── js/ (data.js, main.js, firebase-config.js, comments.js, translate.js)
     │   ├── documents/      Public PDFs for this campaign
     │   └── assets/         Images + favicons for this campaign
     │
-    └── groundwater/        Campaign 2: Groundwater Complaint
+    └── groundwater/        Campaign 2: Groundwater Complaint (blue palette)
         ├── index.html
         ├── css/style.css
-        ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+        ├── js/ (data.js, main.js, firebase-config.js, comments.js, translate.js)
         ├── documents/
         └── assets/ (images/, videos/)
 ```
@@ -204,12 +205,55 @@ python -m http.server 8000
 # then visit http://localhost:8000 (hub), http://localhost:8000/issues/park/, http://localhost:8000/issues/groundwater/
 ```
 
-## 6. Optional next steps
+## 6. Kannada translation toggle
+
+Every page has an "EN / ಕನ್ನಡ" button in the nav (`js/translate.js` in each
+campaign + the hub). It uses Google's free **Website Translator** — the same
+technology behind the old Google Translate website widget. Clicking "ಕನ್ನಡ"
+sets a `googtrans=/en/kn` cookie and reloads the page; Google's script then
+auto-translates the whole DOM. Clicking "EN" clears the cookie and reloads to
+restore the original text.
+
+**Important caveats:**
+- This is built on a **legacy, officially-unsupported Google feature** (Google
+  discontinued formal support for this widget in Dec 2019, but it still works
+  as of this writing). It could stop working if Google removes it — there's no
+  SLA or guarantee.
+- Translation quality is automated/machine-translated, not human-reviewed —
+  fine for general understanding, but don't rely on it for legally-precise
+  wording. The original English (the authoritative version) is always one
+  click away via the "EN" button.
+- No separate Kannada content needs to be maintained — it translates whatever
+  is currently in `js/data.js`/the HTML automatically, so new timeline entries
+  or documents are translated immediately without extra work.
+
+## 7. Color palette per campaign
+
+Each page has its own, independent color identity, implemented by giving each
+campaign's `css/style.css` its own `:root` variable values — the rest of the
+stylesheet (hundreds of rules) reads from `var(--green-700)` etc. and never
+needs to change:
+
+| Page | Palette | Primary accent (`--green-700`) |
+|------|---------|-------------------------------|
+| Hub (`/`) | Charcoal + amber | `#b45309` |
+| Public Park | Green | `#2e7d32` |
+| Groundwater | Blue | `#1565c0` |
+
+To theme a new campaign, copy an existing campaign's `css/style.css` and edit
+only the `:root { ... }` block at the top (the `--green-*` variable *names*
+stay the same everywhere — only their hex *values* change) plus the
+`--ink-rgb` value (used for the mobile nav backdrop and hero photo overlay)
+and the `--shadow-*` rgba tint. `--amber`, `--red`, and `--grey` are kept
+consistent across all campaigns since they carry fixed meaning (highlights,
+problems, neutral text).
+
+## 8. Optional next steps
 
 - Add a custom domain (GitHub Pages → Settings → Pages → Custom domain).
-- Add a Kannada-language toggle for local residents and officials.
 - Add an analytics snippet (e.g. GoPlausible/Umami) to see how many people visit.
 - Build the Stray Dogs campaign page once documentation is ready — copy
   `issues/groundwater/` as a starting template, set its own `COMMENTS_COLLECTION`
   (`comments_straydogs`, already pre-provisioned in the Firestore rules above),
-  and replace the "Coming Soon" card on the hub `index.html` with a live link.
+  pick a palette per §7, and replace the "Coming Soon" card on the hub
+  `index.html` with a live link.
