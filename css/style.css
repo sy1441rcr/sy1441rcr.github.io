@@ -129,6 +129,57 @@ img { max-width: 100%; display: block; }
 }
 @keyframes bounce { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,10px); } }
 
+/* Hub hero (no photo background — gradient instead) */
+.hub-hero {
+  background: radial-gradient(ellipse at top left, #1b5e20 0%, #0d3b13 55%, #0a2610 100%);
+}
+
+/* ---------------- Campaigns (hub page) ---------------- */
+.campaigns { background: var(--grey-light); }
+.campaign-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.campaign-card {
+  display: block; background: #fff; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease; text-decoration: none;
+}
+.campaign-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.campaign-media { position: relative; height: 190px; overflow: hidden; background: var(--green-900); }
+.campaign-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.campaign-card:hover .campaign-media img { transform: scale(1.07); }
+.campaign-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 2.6rem; color: rgba(255,255,255,.35); background: var(--grey-light);
+}
+.campaign-badge {
+  position: absolute; top: 14px; right: 14px; font-family: var(--font-head); font-weight: 600; font-size: .75rem;
+  padding: .35em 1em; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
+}
+.badge-active { background: var(--green-700); color: #fff; }
+.badge-soon { background: var(--amber-light); color: var(--amber); }
+.campaign-body { padding: 24px; }
+.campaign-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: .8em;
+}
+.ic-amber { background: var(--amber-light); color: var(--amber); }
+.campaign-body h3 { color: var(--green-900); font-size: 1.15rem; }
+.campaign-body p { color: var(--grey); font-size: .93rem; margin-bottom: 1em; }
+.campaign-link { font-size: .85rem; font-weight: 700; color: var(--green-700); display: inline-flex; align-items: center; gap: .4em; }
+.campaign-soon { cursor: default; }
+.campaign-soon:hover { transform: none; box-shadow: var(--shadow-sm); }
+.campaign-soon .campaign-media img { transform: none; }
+
+/* ---------------- About Us (hub page) ---------------- */
+.about-us { background: var(--green-900); color: #fff; }
+.about-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.about-card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius);
+  padding: 30px 24px; text-align: center; transition: transform .3s ease;
+}
+.about-card:hover { transform: translateY(-6px); }
+.about-card i { font-size: 1.8rem; color: var(--green-line); margin-bottom: .6em; }
+.about-card h3 { color: #fff; font-size: 1.05rem; }
+.about-card p { color: rgba(255,255,255,.75); font-size: .9rem; margin: 0; }
+
 /* ---------------- Stats ---------------- */
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
@@ -322,6 +373,7 @@ section { padding: 100px 28px; }
   .prog-step { max-width: 480px; width: 100%; }
   .prog-step img { height: 340px; }
   .prog-arrow { transform: rotate(90deg); margin: -4px 0; }
+  .campaign-grid, .about-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .nav-links {

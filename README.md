@@ -1,41 +1,61 @@
-# SBH Colony Public Park — Case Website
+# Survey 1441 — Civic Issues Website
 
-A public, animated, single-page website documenting the decades-long fight to protect
-the public park reserved in 1976 in SBH (Mohiuddin) Colony, Survey No. 1441, Raichur,
-Karnataka — with the full set of original documents and a public comments section.
+A public, animated, multi-page website built by residents of SBH Colony, Survey No.
+1441, Raichur, Karnataka to document civic issues affecting the colony — each with
+its own set of original documents and a public comments section. Currently covers:
 
-**Live goal:** `https://<your-github-username>.github.io/sbh-colony-park/`
+- **Public Park** (`/park/`) — the decades-long fight to protect the park land
+  reserved in 1976.
+- **Groundwater Complaint** (`/groundwater/`) — unauthorized commercial tanker
+  extraction from public open space between the colony's two parks.
+- **Stray Dogs** — parked for now; a page will be added once documentation is ready.
+
+**Live site:** `https://sy1441rcr.github.io/`
 
 ---
 
 ## 1. What's in this repo
 
 ```
-sbh-colony-park/
-├── index.html              Main page (all sections)
-├── css/style.css           All styling + animations
-├── js/data.js              Timeline + documents content — EDIT THIS to update facts
-├── js/main.js              Nav, counters, timeline/document rendering
-├── js/firebase-config.js   PASTE your Firebase project config here
-├── js/comments.js          Google sign-in + Firestore comments logic
-├── documents/              Public PDFs (source evidence, orders, correspondence)
-└── assets/images/          Site photos and layout images
+sy1441rcr.github.io/
+├── index.html              Hub/home page — links out to each campaign
+├── css/style.css           Shared styling + animations (also copied into each campaign folder)
+├── js/main.js              Hub-only nav + animation init
+├── assets/                 Shared favicons
+│
+├── park/                   Campaign 1: Public Park
+│   ├── index.html
+│   ├── css/style.css
+│   ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+│   ├── documents/          Public PDFs for this campaign
+│   └── assets/             Images + favicons for this campaign
+│
+└── groundwater/             Campaign 2: Groundwater Complaint
+    ├── index.html
+    ├── css/style.css
+    ├── js/ (data.js, main.js, firebase-config.js, comments.js)
+    ├── documents/
+    └── assets/
 ```
 
-> **Editing content:** You almost never need to touch `index.html` or the CSS to
-> update facts. Add or edit timeline events and document cards in `js/data.js`.
+> **Editing content:** You almost never need to touch the `index.html` or CSS files
+> to update facts. Add or edit timeline events and document cards in each campaign's
+> `js/data.js`. To add a new campaign, copy the `groundwater/` folder as a template,
+> replace its content/documents, give it its own `window.COMMENTS_COLLECTION` name
+> (see §3 below), and add a card for it to the root `index.html`.
 
 ## 2. Publish it on GitHub Pages (free)
 
-1. Create a new **empty public repository** on GitHub (no README/.gitignore) —
-   e.g. `sbh-colony-park` — under your account.
+1. Create a new **empty public repository** on GitHub named exactly
+   `<your-org-or-username>.github.io` (no README/.gitignore) — this special name
+   serves the site at the clean root URL with no repo-name suffix.
 2. From this folder, push it:
    ```powershell
    git init
    git add .
-   git commit -m "Initial site: SBH Colony Public Park"
+   git commit -m "Initial site"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/sbh-colony-park.git
+   git remote add origin https://github.com/<your-org>/<your-org>.github.io.git
    git push -u origin main
    ```
 3. On GitHub: **Settings → Pages → Source → Deploy from a branch → `main` / `(root)`** → Save.
@@ -45,7 +65,16 @@ sbh-colony-park/
 
 The comments box uses **Firebase** (Google's own backend-as-a-service) so that anyone
 with a Google account can sign in and post — no separate account needed, no ads,
-no tracking widgets.
+no tracking widgets. **One Firebase project serves every campaign page** — each
+page's comments are kept separate by writing to its own Firestore *collection*
+(set via `window.COMMENTS_COLLECTION` near the bottom of each page's HTML, just
+before `comments.js` loads):
+
+| Campaign      | Collection name          |
+|---------------|---------------------------|
+| Public Park   | `comments` (default)       |
+| Groundwater   | `comments_groundwater`     |
+| Stray Dogs (future) | `comments_straydogs` (rule pre-provisioned below) |
 
 1. Go to **https://console.firebase.google.com** → **Add project** (any name, e.g.
    `sbh-colony-park`) → disable Google Analytics if you don't need it → Create.
@@ -55,22 +84,43 @@ no tracking widgets.
    pick a location close to India (e.g. `asia-south1`) → Enable.
 4. Go to **Project settings (gear icon) → General → Your apps → Add app → Web (`</>`)**,
    give it a nickname, and copy the `firebaseConfig` object it shows you.
-5. Paste those values into **`js/firebase-config.js`** in this repo (replace the
-   placeholder values), then commit and push.
+5. Paste those values into **every campaign's `js/firebase-config.js`** in this repo
+   (they're all identical copies of the same config), then commit and push.
 6. In **Firestore Database → Rules**, replace the contents with the rules below and
-   click **Publish**:
+   click **Publish**. This authorizes the park and groundwater collections now, and
+   pre-provisions the stray-dogs collection so no further rules change is needed
+   when that page is added later:
 
    ```
    rules_version = '2';
    service cloud.firestore {
      match /databases/{database}/documents {
+
+       function isValidComment() {
+         return request.auth != null
+           && request.resource.data.uid == request.auth.uid
+           && request.resource.data.text is string
+           && request.resource.data.text.size() > 0
+           && request.resource.data.text.size() <= 1000;
+       }
+
        match /comments/{commentId} {
          allow read: if true;
-         allow create: if request.auth != null
-                       && request.resource.data.uid == request.auth.uid
-                       && request.resource.data.text is string
-                       && request.resource.data.text.size() > 0
-                       && request.resource.data.text.size() <= 1000;
+         allow create: if isValidComment();
+         allow update: if false;
+         allow delete: if request.auth != null && request.auth.uid == resource.data.uid;
+       }
+
+       match /comments_groundwater/{commentId} {
+         allow read: if true;
+         allow create: if isValidComment();
+         allow update: if false;
+         allow delete: if request.auth != null && request.auth.uid == resource.data.uid;
+       }
+
+       match /comments_straydogs/{commentId} {
+         allow read: if true;
+         allow create: if isValidComment();
          allow update: if false;
          allow delete: if request.auth != null && request.auth.uid == resource.data.uid;
        }
@@ -79,35 +129,44 @@ no tracking widgets.
    ```
 
 7. Back in **Authentication → Settings → Authorized domains**, add your GitHub
-   Pages domain (e.g. `<your-username>.github.io`) if it isn't listed automatically.
+   Pages domain (e.g. `sy1441rcr.github.io`) if it isn't listed automatically.
 
-That's it — reload the live site and the "Sign in with Google" button will work.
-You (the project owner) can moderate/delete any comment directly from the
-**Firestore Database** console if needed, even without being its author.
+That's it — reload the live site and the "Sign in with Google" button will work on
+every campaign page. You (the project owner) can moderate/delete any comment
+directly from the **Firestore Database** console if needed, even without being
+its author.
 
 ## 4. Content & safety notes
 
-- **Legal-strategy documents are deliberately excluded.** The "Brief to Counsel"
-  and the "Meeting Brief / Talking Points" are *not* included in `documents/`
-  because they discuss legal strategy and negotiation tactics — publishing them
-  would hand the opposing side a preview of your arguments. Keep those private.
-- **Personal phone numbers:** several of the scanned letters/notices in
-  `documents/` contain residents' personal mobile numbers (visible in the scanned
+- **Legal-strategy documents are deliberately excluded from every campaign.** The
+  Public Park campaign excludes its "Brief to Counsel" and "Meeting Brief / Talking
+  Points"; the Groundwater campaign excludes its `BRIEF-TO-COUNSEL.pdf`. These
+  documents discuss legal strategy and negotiation tactics — publishing them would
+  hand the opposing side a preview of your arguments. Keep those private.
+- **Personal safety / privacy exclusions:** the Groundwater campaign's
+  `7-Police-Complaint-SHO.pdf` is deliberately **not** published — it names the
+  complainant and describes a personal home-intimidation incident. Source
+  documents like this should stay off the public site even if referenced
+  internally. Review any new campaign's documents for similar personal details
+  (phone numbers, home addresses, named individuals in unresolved safety
+  situations) before publishing.
+- **Personal phone numbers:** several of the scanned letters/notices across
+  campaigns contain residents' personal mobile numbers (visible in the scanned
   image itself). Consider redacting these (e.g. with any PDF editor or
   `pypdf`/image blur) before or after publishing, if you'd prefer not to expose them.
-- **Stick to verifiable facts.** Everything on the page is drawn from official
-  documents (court orders are public record). Keep new additions factual and
-  cite the source document — this both protects you legally and makes the page
-  more persuasive.
+- **Stick to verifiable facts.** Everything on each page is drawn from official
+  documents. Keep new additions factual and cite the source document — this both
+  protects you legally and makes the page more persuasive.
 
 ## 5. Local preview
 
-No build step is required — open `index.html` directly in a browser, or serve it
-locally for the most accurate preview:
+No build step is required — open `index.html` directly in a browser, or serve the
+whole repo locally for the most accurate preview (campaign pages use relative
+links, so serve from the repo root, not from inside `park/` or `groundwater/`):
 
 ```powershell
 python -m http.server 8000
-# then visit http://localhost:8000
+# then visit http://localhost:8000 (hub), http://localhost:8000/park/, http://localhost:8000/groundwater/
 ```
 
 ## 6. Optional next steps
@@ -115,3 +174,7 @@ python -m http.server 8000
 - Add a custom domain (GitHub Pages → Settings → Pages → Custom domain).
 - Add a Kannada-language toggle for local residents and officials.
 - Add an analytics snippet (e.g. GoPlausible/Umami) to see how many people visit.
+- Build the Stray Dogs campaign page once documentation is ready — copy
+  `groundwater/` as a starting template, set its own `COMMENTS_COLLECTION`
+  (`comments_straydogs`, already pre-provisioned in the Firestore rules above),
+  and replace the "Coming Soon" card on the hub `index.html` with a live link.

@@ -8,6 +8,7 @@
 (function () {
   const PLACEHOLDER_KEY = "YOUR_API_KEY";
   const configured = typeof firebaseConfig !== "undefined" && firebaseConfig.apiKey !== PLACEHOLDER_KEY;
+  const COLLECTION = window.COMMENTS_COLLECTION || "comments";
 
   const signInBtn   = document.getElementById("signInBtn");
   const signOutBtn  = document.getElementById("signOutBtn");
@@ -63,7 +64,7 @@
     const text = commentInput.value.trim();
     if (!text || !currentUser) return;
 
-    db.collection("comments").add({
+    db.collection(COLLECTION).add({
       uid: currentUser.uid,
       name: currentUser.displayName || "Anonymous",
       photoURL: currentUser.photoURL || "",
@@ -77,7 +78,7 @@
     });
   });
 
-  db.collection("comments").orderBy("createdAt", "desc").limit(200)
+  db.collection(COLLECTION).orderBy("createdAt", "desc").limit(200)
     .onSnapshot((snapshot) => {
       if (snapshot.empty) {
         commentList.innerHTML = `<p class="comment-empty">No comments yet — be the first to share an update.</p>`;
@@ -110,7 +111,7 @@
   commentList.addEventListener("click", (e) => {
     const btn = e.target.closest(".comment-delete");
     if (!btn) return;
-    db.collection("comments").doc(btn.dataset.id).delete().catch(err => {
+    db.collection(COLLECTION).doc(btn.dataset.id).delete().catch(err => {
       alert("Could not delete: " + err.message);
     });
   });
