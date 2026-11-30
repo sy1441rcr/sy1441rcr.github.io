@@ -14,6 +14,7 @@
   --red: #b71c1c;
   --red-bg: #fdecea;
   --blue: #0d47a1;
+  --green: #1b5e20;
   --ink: #1a1a1a;
   --ink-rgb: 20, 18, 16;
   --grey: #6b645c;
@@ -231,7 +232,7 @@ section { padding: 100px 28px; }
 }
 .ic-blue { background: #e3f0fb; color: var(--blue); }
 .ic-red { background: var(--red-bg); color: var(--red); }
-.ic-green { background: var(--green-100); color: var(--green-700); }
+.ic-green { background: #e6f4ea; color: var(--green); }
 .story-card h3 { color: var(--green-900); font-size: 1.15rem; }
 .story-card p { color: var(--grey); font-size: .97rem; margin: 0; }
 
