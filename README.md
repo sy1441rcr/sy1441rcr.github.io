@@ -22,7 +22,7 @@ sy1441rcr.github.io/
 ├── css/style.css           Hub styling (charcoal + amber palette; see §7)
 ├── js/main.js              Hub-only nav + animation init
 ├── js/translate.js         Kannada translation toggle (see §6)
-├── assets/                 Shared favicons
+├── assets/                 Hub favicons (each page's favicon matches its nav icon)
 │
 └── issues/                 All civic-issue campaigns live under here. Non-issue
     │                       content (if any is added later) stays outside this folder.
