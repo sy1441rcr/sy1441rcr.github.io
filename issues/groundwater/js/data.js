@@ -70,7 +70,7 @@ const DOCUMENTS = [
     file: "letter-raichur-city-corporation.pdf", status: "submitted" },
   { cat: "land-connection", icon: "fa-map-location-dot", title: "Letter to Mahanagara Palike — Land &amp; Water",
     desc: "Combined complaint: encroachment on civic-amenity open space between the two parks, plus illegal groundwater extraction.",
-    file: "letter-mahanagara-palike-land-and-water.pdf", status: "pending" },
+    file: "letter-mahanagara-palike-land-and-water.pdf", status: "submitted" },
   { cat: "land-connection", icon: "fa-map-location-dot", title: "Letter to Deputy Commissioner — Land &amp; Water",
     desc: "Same combined complaint (land encroachment + groundwater), seeking coordinated District Administration action.",
     file: "letter-deputy-commissioner-land-and-water.pdf", status: "pending" },
